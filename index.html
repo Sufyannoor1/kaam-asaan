@@ -1,28 +1,24 @@
 <!doctype html>
-<!-- Kaam Asaan update -->
 <html lang="ur" dir="rtl">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>کام آسان | قریبی کاریگر تلاش کریں</title>
 <style>
-:root{--green:#137a53;--dark:#17372b;--light:#f3f8f5;--orange:#f49a38}
+:root{--green:#137a53;--dark:#17372b;--orange:#f49a38}
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,"Noto Nastaliq Urdu",Arial,sans-serif;background:#f7faf8;color:#18352b}
 header{background:#fff;padding:16px 5%;display:flex;justify-content:space-between;align-items:center;box-shadow:0 2px 12px #1231;position:sticky;top:0}
 .logo{font-size:25px;font-weight:800;color:var(--green)}.tag{font-size:12px;color:#63766c}
 main{max-width:960px;margin:auto;padding:22px 16px}.hero{background:linear-gradient(135deg,#e0f3e9,#fff4e7);padding:28px 20px;border-radius:22px;text-align:center}
 h1{font-size:30px;margin:0 0 10px;color:var(--dark)}p{line-height:1.8}.hero p{margin:0 0 18px}
 .panel{background:white;padding:18px;border-radius:18px;margin-top:18px;box-shadow:0 4px 18px #1231}
-label{display:block;font-weight:700;margin:12px 0 6px}input,select,textarea{width:100%;padding:13px;border:1px solid #cbd8d0;border-radius:10px;font:inherit;background:#fff}
+label{display:block;font-weight:700;margin:12px 0 6px}input,select{width:100%;padding:13px;border:1px solid #cbd8d0;border-radius:10px;font:inherit;background:#fff}
 button,.btn{border:0;background:var(--green);color:#fff;padding:12px 18px;border-radius:10px;font:inherit;font-weight:700;cursor:pointer;text-decoration:none;display:inline-block;margin-top:12px}
-button.secondary{background:#e9f4ed;color:var(--green)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:10px}
-.cat{background:#f1f8f3;border:1px solid #d9eadf;padding:14px;border-radius:12px;text-align:center;font-weight:700}
-.worker{border:1px solid #e0e9e3;padding:14px;border-radius:14px;margin-top:12px}.worker h3{margin:0 0 5px}.muted{color:#66786e;font-size:13px}
+button:disabled{opacity:.6;cursor:wait}.worker{border:1px solid #e0e9e3;padding:14px;border-radius:14px;margin-top:12px}.worker h3{margin:0 0 5px}.muted{color:#66786e;font-size:13px}
 .actions{display:flex;gap:8px;flex-wrap:wrap}.call{background:#167b55}.wa{background:#198b54}
 .note{background:#fff7e9;border-right:4px solid var(--orange);padding:12px;border-radius:8px;font-size:13px;margin-top:16px}
+.status{margin-top:12px;padding:10px;border-radius:9px;line-height:1.7}.ok{background:#e8f6ed;color:#145b39}.err{background:#fff0ed;color:#9b2c1d}
 footer{text-align:center;padding:24px;color:#6a7d72;font-size:13px}
-</style>
-</head>
+</style></head>
 <body>
 <header><div><div class="logo">کام آسان</div><div class="tag">آپ کے علاقے کے قابلِ اعتماد کاریگر</div></div><div>اسلام آباد • راولپنڈی</div></header>
 <main>
@@ -31,8 +27,7 @@ footer{text-align:center;padding:24px;color:#6a7d72;font-size:13px}
 <label>شہر منتخب کریں</label><select id="city"><option value="">تمام شہر</option><option>اسلام آباد</option><option>راولپنڈی</option></select>
 <label>علاقہ / سیکٹر</label><input id="area" placeholder="مثلاً G-10، I-8، صدر، بحریہ ٹاؤن">
 <label>کام کی قسم</label><select id="skill"><option value="">تمام کام</option><option>پلمبر</option><option>الیکٹریشن</option><option>اے سی ٹیکنیشن</option><option>بڑھئی</option><option>پینٹر</option><option>دیگر</option></select>
-<button onclick="searchWorkers()">تلاش کریں</button><div id="results"><p class="muted">نمونے کے کاریگر یہاں دکھائے جائیں گے۔</p></div>
-</section>
+<button id="searchBtn" onclick="searchWorkers()">تلاش کریں</button><div id="results"><p class="muted">شہر، علاقہ اور کام منتخب کرکے تلاش کریں۔</p></div></section>
 <section class="panel"><h2>کاریگر ہیں؟ یہاں رجسٹریشن کریں</h2>
 <form id="reg"><label>آپ کا نام</label><input name="name" required placeholder="پورا نام">
 <label>موبائل نمبر</label><input name="phone" required inputmode="tel" placeholder="03XXXXXXXXX">
@@ -40,22 +35,33 @@ footer{text-align:center;padding:24px;color:#6a7d72;font-size:13px}
 <label>علاقہ / سیکٹر</label><input name="area" required placeholder="مثلاً G-10 یا صدر">
 <label>آپ کون سا کام کرتے ہیں؟</label><select name="skill" required><option value="">منتخب کریں</option><option>پلمبر</option><option>الیکٹریشن</option><option>اے سی ٹیکنیشن</option><option>بڑھئی</option><option>پینٹر</option><option>دیگر</option></select>
 <label>تجربہ (سال)</label><input name="experience" type="number" min="0" placeholder="مثلاً 3">
-<label><input type="checkbox" required style="width:auto"> میں اجازت دیتا/دیتی ہوں کہ میرا فون نمبر اس ڈیمو میں دکھایا جائے۔</label>
-<button type="submit">رجسٹریشن محفوظ کریں</button></form>
-<div class="note">یہ ابتدائی ڈیمو ہے۔ ابھی رجسٹریشن صرف اسی موبائل/براؤزر میں محفوظ ہوتی ہے؛ یہ معلومات مالک یا دوسرے صارفین تک نہیں پہنچتیں۔ اصل ویب سائٹ کے لیے مشترکہ ڈیٹابیس، ایڈمن منظوری اور سیکیورٹی الگ سے شامل ہوں گے۔</div>
-</section>
+<label><input type="checkbox" required style="width:auto"> میں اجازت دیتا/دیتی ہوں کہ منظوری کے بعد میرا فون نمبر گاہکوں کو دکھایا جائے۔</label>
+<button id="submitBtn" type="submit">رجسٹریشن جمع کروائیں</button><div id="formStatus" aria-live="polite"></div></form>
+<div class="note">آپ کی رجسٹریشن آن لائن ڈیٹابیس میں جمع ہوگی۔ منظوری کے بعد کاریگر تلاش کرنے والے صارفین کو دکھائی جائے گی۔</div></section>
 </main><footer>کام آسان — ہنر مند اور گاہک، ایک دوسرے کے قریب</footer>
 <script>
-const key='kaamAsaanDemoWorkers';
-function all(){try{return JSON.parse(localStorage.getItem(key)||'[]')}catch(e){return []}}
-function searchWorkers(){
- const c=document.getElementById('city').value,a=document.getElementById('area').value.trim().toLowerCase(),s=document.getElementById('skill').value;
- const list=all().filter(w=>(!c||w.city===c)&&(!a||w.area.toLowerCase().includes(a))&&(!s||w.skill===s));
- const out=document.getElementById('results');
- if(!list.length){out.innerHTML='<p class="muted">اس تلاش کے مطابق ابھی کوئی ڈیمو کاریگر موجود نہیں۔ پہلے رجسٹریشن فارم سے نمونہ شامل کر سکتے ہیں۔</p>';return}
- out.innerHTML=list.map(w=>`<div class="worker"><h3>${esc(w.name)} — ${esc(w.skill)}</h3><div>${esc(w.city)}، ${esc(w.area)} | تجربہ: ${esc(w.experience||'درج نہیں')} سال</div><div class="actions"><a class="btn call" href="tel:${encodeURIComponent(w.phone)}">کال کریں</a><a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/92${w.phone.replace(/\D/g,'').replace(/^0/,'')}">واٹس ایپ</a></div></div>`).join('');
-}
+const SUPABASE_URL='https://akqmwxonguwzuddjrpli.supabase.co';
+const SUPABASE_KEY='sb_publishable_DfYojtIsosw7NqteqAZodw_pt-Vf7TC';
+const API=SUPABASE_URL+'/rest/v1/workers';
+const headers={'apikey':SUPABASE_KEY,'Authorization':'Bearer '+SUPABASE_KEY,'Content-Type':'application/json'};
 function esc(x){return String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-document.getElementById('reg').addEventListener('submit',e=>{e.preventDefault();const w=Object.fromEntries(new FormData(e.target));const a=all();a.push(w);localStorage.setItem(key,JSON.stringify(a));e.target.reset();alert('ڈیمو رجسٹریشن اس براؤزر میں محفوظ ہوگئی۔');searchWorkers()});
-</script>
-</body></html>
+async function searchWorkers(){
+ const c=document.getElementById('city').value,a=document.getElementById('area').value.trim(),s=document.getElementById('skill').value;
+ const out=document.getElementById('results'),btn=document.getElementById('searchBtn');btn.disabled=true;out.innerHTML='<p class="muted">کاریگر تلاش کیے جا رہے ہیں…</p>';
+ const params=new URLSearchParams({select:'name,phone,city,area,skill,experience',is_approved:'eq.true',order:'name.asc'});
+ if(c)params.set('city','eq.'+c);if(a)params.set('area','ilike.*'+a+'*');if(s)params.set('skill','eq.'+s);
+ try{const res=await fetch(API+'?'+params.toString(),{headers});if(!res.ok)throw new Error('ڈیٹابیس سے معلومات حاصل نہیں ہو سکیں۔');const list=await res.json();
+ if(!list.length){out.innerHTML='<p class="muted">اس تلاش کے مطابق ابھی کوئی منظور شدہ کاریگر موجود نہیں۔</p>';return}
+ out.innerHTML=list.map(w=>'<div class="worker"><h3>'+esc(w.name)+' — '+esc(w.skill)+'</h3><div>'+esc(w.city)+'، '+esc(w.area)+' | تجربہ: '+esc(w.experience??'درج نہیں')+' سال</div><div class="actions"><a class="btn call" href="tel:'+encodeURIComponent(w.phone)+'">کال کریں</a><a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/92'+String(w.phone||'').replace(/\\D/g,'').replace(/^0/,'')+'">واٹس ایپ</a></div></div>').join('');
+ }catch(e){out.innerHTML='<div class="status err">'+esc(e.message)+' براہِ کرم کچھ دیر بعد دوبارہ کوشش کریں۔</div>'}finally{btn.disabled=false}
+}
+document.getElementById('reg').addEventListener('submit',async e=>{
+ e.preventDefault();const form=e.target,btn=document.getElementById('submitBtn'),status=document.getElementById('formStatus');const d=Object.fromEntries(new FormData(form));
+ const record={name:d.name.trim(),phone:d.phone.trim(),city:d.city,area:d.area.trim(),skill:d.skill,experience:d.experience?Number(d.experience):0};
+ btn.disabled=true;status.innerHTML='<div class="status">آپ کی رجسٹریشن جمع ہو رہی ہے…</div>';
+ try{const res=await fetch(API,{method:'POST',headers:{...headers,'Prefer':'return=minimal'},body:JSON.stringify(record)});
+ if(!res.ok){let detail='';try{const x=await res.json();detail=x.message||x.details||x.hint||''}catch(_){}throw new Error(detail||'رجسٹریشن محفوظ نہیں ہو سکی۔')}
+ form.reset();status.innerHTML='<div class="status ok">آپ کی رجسٹریشن آن لائن جمع ہوگئی ہے۔ ایڈمن کی منظوری کے بعد آپ کا نام تلاش میں نظر آئے گا۔</div>';
+ }catch(err){status.innerHTML='<div class="status err">معذرت، رجسٹریشن جمع نہیں ہو سکی۔ '+esc(err.message)+'</div>'}finally{btn.disabled=false}
+});
+</script></body></html>
