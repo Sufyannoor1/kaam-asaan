@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>کام آسان ایڈمن</title>
+<style>
+body{font-family:Arial;background:#f3f7f4;margin:0;color:#17372b}
+header{background:#137a53;color:white;padding:18px;text-align:center}
+main{max-width:650px;margin:20px auto;padding:12px}
+.box,.worker{background:white;padding:16px;margin:12px 0;border-radius:12px}
+input{width:100%;padding:12px;margin:8px 0;box-sizing:border-box}
+button{background:#137a53;color:white;border:0;padding:12px;margin:5px;border-radius:8px}
+.reject{background:#a83232}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<header><h2>کام آسان ایڈمن پینل</h2></header>
+<main>
+<div class="box" id="loginBox">
+<h3>ایڈمن لاگ اِن</h3>
+<form id="loginForm">
+<input id="email" type="email" placeholder="ای میل" required>
+<input id="password" type="password" placeholder="پاس ورڈ" required>
+<button type="submit">لاگ اِن کریں</button>
+</form>
+<p id="loginStatus"></p>
+</div>
+<div id="panel" class="hidden">
+<div class="box">
+<h3>کاریگروں کی رجسٹریشن</h3>
+<button id="refresh">دوبارہ لوڈ کریں</button>
+<button id="logout" class="reject">لاگ آؤٹ</button>
+<p id="status"></p>
+</div>
+<div id="workers"></div>
+</div>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const db=supabase.createClient(
+'https://akqmwxonguwzuddjrpli.supabase.co',
+'sb_publishable_DfYojtIsosw7NqteqAZodw_pt-Vf7TC'
+);
+const el=id=>document.getElementById(id);
+const safe=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+el('loginForm').onsubmit=async e=>{
+e.preventDefault();
+el('loginStatus').textContent='لاگ اِن ہو رہا ہے…';
+const {error}=await db.auth.signInWithPassword({
+email:el('email').value,
+password:el('password').value
+});
+if(error){el('loginStatus').textContent=error.message;return}
+const {data:{user}}=await db.auth.getUser();
+const {data:admin,error:check}=await db.from('admins').select('user_id').eq('user_id',user.id).maybeSingle();
+if(check||!admin){
+await db.auth.signOut();
+el('loginStatus').textContent='آپ کو ایڈمن کی اجازت نہیں ملی۔';
+return;
+}
+el('loginBox').classList.add('hidden');
+el('panel').classList.remove('hidden');
+loadWorkers();
+};
+
+async function loadWorkers(){
+el('status').textContent='لوڈ ہو رہا ہے…';
+const {data,error}=await db.from('workers').select('*').order('created_at',{ascending:false});
+if(error){el('status').textContent=error.message;return}
+el('status').textContent='کل رجسٹریشنز: '+data.length;
+el('workers').innerHTML='';
+data.forEach(w=>{
+const div=document.createElement('div');
+div.className='worker';
+div.innerHTML='<h3>'+safe(w.name)+'</h3>'+
+'<p>فون: '+safe(w.phone)+'</p>'+
+'<p>ہنر: '+safe(w.skill)+'</p>'+
+'<p>شہر: '+safe(w.city)+'</p>'+
+'<p>علاقہ: '+safe(w.area)+'</p>'+
+'<p>تجربہ: '+safe(w.experience)+' سال</p>'+
+'<p>حالت: '+(w.is_approved===true?'منظور شدہ':'زیرِ التوا')+'</p>'+
+'<button class="yes">منظور کریں</button>'+
+'<button class="no reject">منظور نہ کریں</button>';
+div.querySelector('.yes').onclick=()=>approve(w.id,true);
+div.querySelector('.no').onclick=()=>approve(w.id,false);
+el('workers').appendChild(div);
+});
+}
+
+async function approve(id,value){
+const {error}=await db.from('workers').update({is_approved:value}).eq('id',id);
+if(error){alert(error.message);return}
+alert('تبدیلی محفوظ ہوگئی۔');
+loadWorkers();
+}
+
+el('refresh').onclick=loadWorkers;
+el('logout').onclick=async()=>{
+await db.auth.signOut();
+el('panel').classList.add('hidden');
+el('loginBox').classList.remove('hidden');
+};
+</script>
+</body>
+</html>
