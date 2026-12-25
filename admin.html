@@ -75,7 +75,8 @@ el('workers').innerHTML='';
 data.forEach(w=>{
 const div=document.createElement('div');
 div.className='worker';
-div.innerHTML='<h3>'+safe(w.name)+'</h3>'+
+div.innerHTML=(w.photo?'<img src="'+safe(w.photo)+'" style="width:150px;height:120px;object-fit:cover;border-radius:10px">':'')+
+'<h3>'+safe(w.name)+'</h3>'+
 '<p>فون: '+safe(w.phone)+'</p>'+
 '<p>ہنر: '+safe(w.skill)+'</p>'+
 '<p>شہر: '+safe(w.city)+'</p>'+
