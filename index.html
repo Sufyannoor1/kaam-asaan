@@ -49,7 +49,7 @@ function esc(x){return String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&l
 async function searchWorkers(){
  const c=document.getElementById('city').value,a=document.getElementById('area').value.trim(),s=document.getElementById('skill').value;
  const out=document.getElementById('results'),btn=document.getElementById('searchBtn');btn.disabled=true;out.innerHTML='<p class="muted">کاریگر تلاش کیے جا رہے ہیں…</p>';
- const params=new URLSearchParams({select:'name,phone,city,area,skill,experience',is_approved:'eq.true',order:'name.asc'});
+ const params=new URLSearchParams({select:'name,phone,city,area,skill,experience'photo,is_approved:'eq.true',order:'name.asc'});
  if(c)params.set('city','eq.'+c);if(a)params.set('area','ilike.*'+a+'*');if(s)params.set('skill','eq.'+s);
  try{const res=await fetch(API+'?'+params.toString(),{headers});if(!res.ok)throw new Error('ڈیٹابیس سے معلومات حاصل نہیں ہو سکیں۔');const list=await res.json();
  if(!list.length){out.innerHTML='<p class="muted">اس تلاش کے مطابق ابھی کوئی منظور شدہ کاریگر موجود نہیں۔</p>';return}
@@ -60,7 +60,8 @@ document.getElementById('reg').addEventListener('submit',async e=>{
  e.preventDefault();const form=e.target,btn=document.getElementById('submitBtn'),status=document.getElementById('formStatus');const d=Object.fromEntries(new FormData(form));
  const record={name:d.name.trim(),phone:d.phone.trim(),city:d.city,area:d.area.trim(),skill:d.skill,experience:d.experience?Number(d.experience):0};
  btn.disabled=true;status.innerHTML='<div class="status">آپ کی رجسٹریشن جمع ہو رہی ہے…</div>';
- tryconst file=form.elements.photo.files[0];
+ try{
+  const file=form.elements.photo.files[0];
 if(file){
 if(!file.type.startsWith('image/'))throw new Error('صرف تصویر منتخب کریں۔');
 if(file.size>5*1024*1024)throw new Error('تصویر 5 MB سے کم ہونی چاہیے۔');
@@ -74,7 +75,7 @@ body:file
 });
 if(!up.ok)throw new Error('تصویر اپلوڈ نہیں ہو سکی۔');
 record.photo=SUPABASE_URL+'/storage/v1/object/public/worker-photos/'+path;
-}{5const res=await fetch(API,{method:'POST',headers:{...headers,'Prefer':'return=minimal'},body:JSON.stringify(record)});
+ }const res=await fetch(API,{method:'POST',headers:{...headers,'Prefer':'return=minimal'},body:JSON.stringify(record)});
  if(!res.ok){let detail='';try{const x=await res.json();detail=x.message||x.details||x.hint||''}catch(_){}throw new Error(detail||'رجسٹریشن محفوظ نہیں ہو سکی۔')}
  form.reset();status.innerHTML='<div class="status ok">آپ کی رجسٹریشن آن لائن جمع ہوگئی ہے۔ ایڈمن کی منظوری کے بعد آپ کا نام تلاش میں نظر آئے گا۔</div>';
  }catch(err){status.innerHTML='<div class="status err">معذرت، رجسٹریشن جمع نہیں ہو سکی۔ '+esc(err.message)+'</div>'}finally{btn.disabled=false}
