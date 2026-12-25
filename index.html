@@ -49,7 +49,7 @@ function esc(x){return String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&l
 async function searchWorkers(){
  const c=document.getElementById('city').value,a=document.getElementById('area').value.trim(),s=document.getElementById('skill').value;
  const out=document.getElementById('results'),btn=document.getElementById('searchBtn');btn.disabled=true;out.innerHTML='<p class="muted">کاریگر تلاش کیے جا رہے ہیں…</p>';
- const params=new URLSearchParams({select:'name,phone,city,area,skill,experience'photo,is_approved:'eq.true',order:'name.asc'});
+ const params=new URLSearchParams({select:'name,phone,city,area,skill,experience,photo',is_approved:'eq.true',order:'name.asc'});
  if(c)params.set('city','eq.'+c);if(a)params.set('area','ilike.*'+a+'*');if(s)params.set('skill','eq.'+s);
  try{const res=await fetch(API+'?'+params.toString(),{headers});if(!res.ok)throw new Error('ڈیٹابیس سے معلومات حاصل نہیں ہو سکیں۔');const list=await res.json();
  if(!list.length){out.innerHTML='<p class="muted">اس تلاش کے مطابق ابھی کوئی منظور شدہ کاریگر موجود نہیں۔</p>';return}
