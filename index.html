@@ -53,7 +53,7 @@ async function searchWorkers(){
  if(c)params.set('city','eq.'+c);if(a)params.set('area','ilike.*'+a+'*');if(s)params.set('skill','eq.'+s);
  try{const res=await fetch(API+'?'+params.toString(),{headers});if(!res.ok)throw new Error('ڈیٹابیس سے معلومات حاصل نہیں ہو سکیں۔');const list=await res.json();
  if(!list.length){out.innerHTML='<p class="muted">اس تلاش کے مطابق ابھی کوئی منظور شدہ کاریگر موجود نہیں۔</p>';return}
- out.innerHTML=list.map(w=>'<div class="worker"><h3>'+esc(w.name)+' — '+esc(w.skill)+'</h3><div>'+esc(w.city)+'، '+esc(w.area)+' | تجربہ: '+esc(w.experience??'درج نہیں')+' سال</div><div class="actions"><a class="btn call" href="tel:'+encodeURIComponent(w.phone)+'">کال کریں</a><a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/92'+String(w.phone||'').replace(/\\D/g,'').replace(/^0/,'')+'">واٹس ایپ</a></div></div>').join('');
+ out.innerHTML=list.map(w=>'<div class="worker">'+(w.photo?'<img src="'+esc(w.photo)+'" alt="کاریگر کی تصویر" style="width:150px;height:120px;object-fit:cover;border-radius:10px">':'')+'<h3>'+esc(w.name)+' — '+esc(w.skill)+'</h3><div>'+esc(w.city)+'، '+esc(w.area)+' | تجربہ: '+esc(w.experience??'درج نہیں')+' سال</div><div class="actions"><a class="btn call" href="tel:'+encodeURIComponent(w.phone)+'">کال کریں</a><a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/92'+String(w.phone||'').replace(/\\D/g,'').replace(/^0/,'')+'">واٹس ایپ</a></div></div>').join('');
  }catch(e){out.innerHTML='<div class="status err">'+esc(e.message)+' براہِ کرم کچھ دیر بعد دوبارہ کوشش کریں۔</div>'}finally{btn.disabled=false}
 }
 document.getElementById('reg').addEventListener('submit',async e=>{
