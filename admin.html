@@ -75,7 +75,12 @@ el('workers').innerHTML='';
 data.forEach(w=>{
 const div=document.createElement('div');
 div.className='worker';
-div.innerHTML=(w.photo?'<img src="'+safe(w.photo)+'" style="width:150px;height:120px;object-fit:cover;border-radius:10px">':'')+
+
+const photoUrl = w.photo ? w.photo.trim() : '';
+
+div.innerHTML=(photoUrl
+? '<img src="'+safe(photoUrl)+'" alt="Worker Photo" style="display:block;width:150px;height:120px;object-fit:cover;border-radius:10px;margin-bottom:10px" onerror="this.style.display=\'none\'">'
+: '<p>تصویر موجود نہیں</p>')+
 '<h3>'+safe(w.name)+'</h3>'+
 '<p>فون: '+safe(w.phone)+'</p>'+
 '<p>ہنر: '+safe(w.skill)+'</p>'+
